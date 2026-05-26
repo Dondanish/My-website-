@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Funny Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            line-height: 1.6;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>😂 Funny Facts</h1>
+        <p class="subtitle">Click below for random hilarious facts!</p>
+        
+        <div class="fact-box" id="factBox">
+            Click "New Fact" to get started!
+        </div>
+
+        <div class="button-group">
+            <button onclick="getNewFact()">🎲 New Fact</button>
+            <button onclick="copyFact()">📋 Copy</button>
+        </div>
+
+        <div class="counter">
+            Fact #<span id="factCounter">0</span>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible!",
+            "Octopuses have three hearts – two pump blood to the gills, and one pumps it to the rest of the body.",
+            "Bananas are berries, but strawberries aren't. Science is weird.",
+            "A group of flamingos is called a 'flamboyance.' Yes, really.",
+            "Sloths only poop once a week and lose up to 30% of their body weight when they do.",
+            "Cleopatra lived closer to the invention of the iPhone than to the construction of the Great Pyramid.",
+            "A shrimp's heart is in its head.",
+            "Pandas have a special 'thumb' that isn't actually a thumb – it's an enlarged wrist bone.",
+            "The smell of petrichor (rain on dry ground) comes from bacteria called actinomycetes.",
+            "Wombats poop cubes. Yes, perfectly shaped cubes.",
+            "A group of porcupines is called a 'prickle.'",
+            "Cows have best friends and get stressed when separated from them.",
+            "The fingerprints of koalas are so similar to humans that they could confuse crime scenes!",
+            "Sea otters hold hands while sleeping so they don't drift apart.",
+            "Penguins propose to their mates with a pebble. How romantic!",
+            "A cockroach can live for a week without its head.",
+            "Caterpillars have over 2,000 muscles, while humans have 639.",
+            "Dolphins have names for each other and call each other by name.",
+            "A giraffe's tongue can be up to 20 inches long.",
+            "Snakes smell with their tongues by collecting scent particles from the air.",
+            "The only mammal that can't jump is the elephant.",
+            "Chickens can dream, just like humans.",
+            "A crocodile can't poke its tongue out.",
+            "Polar bears have black skin under their white fur.",
+            "Turkeys can blush and turn blue with embarrassment.",
+            "Cheetahs can't roar; they meow, purr, and chirp instead.",
+            "A group of crows is called a 'murder.'",
+            "Mantis shrimp can see colors humans can't even imagine.",
+            "Ants can lift 50 times their own body weight.",
+            "A goldfish's memory is actually about 3 months, not 3 seconds!"
+        ];
+
+        let currentFactIndex = -1;
+        let viewedCount = 0;
+
+        function getNewFact() {
+            currentFactIndex = Math.floor(Math.random() * facts.length);
+            viewedCount++;
+            document.getElementById('factBox').textContent = facts[currentFactIndex];
+            document.getElementById('factCounter').textContent = viewedCount;
+        }
+
+        function copyFact() {
+            if (currentFactIndex !== -1) {
+                navigator.clipboard.writeText(facts[currentFactIndex]);
+                alert('Fact copied to clipboard! 📋');
+            } else {
+                alert('Get a fact first!');
+            }
+        }
+
+        // Get the first fact on page load
+        window.addEventListener('load', getNewFact);
+    </script>
+</body>
+  </html>
